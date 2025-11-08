@@ -1,0 +1,134 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f6f9fc, #e9f2ff);
+  color: #222;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  color: #004080;
+  font-size: 2rem;
+  margin: 1.5rem 0;
+}
+
+p {
+  text-align: center;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.col {
+  flex: 1 1 280px;
+  min-width: 220px;
+}
+
+label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* input {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  transition: border 0.2s, box-shadow 0.2s;
+} */
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  background-color: #fff;
+}
+
+input:focus {
+  border-color: #0073e6;
+  box-shadow: 0 0 5px rgba(0, 115, 230, 0.4);
+  outline: none;
+}
+
+button {
+  display: block;
+  background: #0073e6;
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  margin: 2rem auto 0;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #005bb5;
+}
+
+.note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 1.5rem;
+  background: #f0f8ff;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+/* ---------------- Responsive Styles ---------------- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+  form {
+    padding: 1.5rem;
+  }
+  .row {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+  p {
+    font-size: 0.95rem;
+  }
+  .col {
+    flex: 1 1 100%;
+  }
+  button {
+    width: 100%;
+  }
+}

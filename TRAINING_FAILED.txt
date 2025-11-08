@@ -1,0 +1,1 @@
+Training wasn't successful in this environment. The Flask app will use a rule-based fallback predictor. Run `python train.py` locally after installing requirements to create a real model.

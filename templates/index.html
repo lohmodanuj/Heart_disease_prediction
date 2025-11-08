@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Disease Risk Predictor</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <h1>Heart Disease Risk Predictor</h1>
+    <p>
+      Enter patient values and click <strong>Predict</strong>. This app returns
+      a probability and a simple risk bucket.
+    </p>
+    <form action="/predict" method="post">
+      <div class="row">
+        <div class="col">
+          <label for="age">Age:</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            min="1"
+            max="120"
+            placeholder="Enter age"
+            required
+          />
+        </div>
+        <div class="col">
+          <label for="sex">Sex:</label>
+          <select id="sex" name="sex" required>
+            <option value="0">0. Female</option>
+            <option value="1">1. Male</option>
+          </select>
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="cp">Chest Pain Type:</label>
+          <select id="cp" name="cp" required>
+            <option value="0">0. Typical Angina</option>
+            <option value="1">1. Atypical Angina</option>
+            <option value="2">2. Non-anginal Pain</option>
+            <option value="3">3. Asymptomatic</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="trestbps">Resting Blood Pressure:</label>
+          <input
+            type="number"
+            id="trestbps"
+            name="trestbps"
+            min="50"
+            max="250"
+            placeholder="Enter resting blood pressure"
+            required
+          />
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="chol">Serum Cholesterol (mg/dl):</label>
+          <input
+            type="number"
+            id="chol"
+            name="chol"
+            min="100"
+            max="600"
+            placeholder="Enter serum cholesterol"
+            required
+          />
+        </div>
+
+        <div class="col">
+          <label for="fbs">Fasting Blood Sugar > 120 mg/dl:</label>
+          <select id="fbs" name="fbs" required>
+            <option value="0">0. False</option>
+            <option value="1">1. True</option>
+          </select>
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="restecg">Resting ECG:</label>
+          <select id="restecg" name="restecg" required>
+            <option value="0">0. Normal</option>
+            <option value="1">1. ST-T Wave Abnormality</option>
+            <option value="2">2. Left Ventricular Hypertrophy</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="thalach">Max Heart Rate:</label>
+          <input
+            type="number"
+            id="thalach"
+            name="thalach"
+            min="50"
+            max="250"
+            placeholder="Enter max heart rate"
+            required
+          />
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="exang">Exercise Induced Angina:</label>
+          <select id="exang" name="exang" required>
+            <option value="0">0. No</option>
+            <option value="1">1. Yes</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="oldpeak">ST Depression:</label>
+          <input
+            type="number"
+            id="oldpeak"
+            name="oldpeak"
+            step="0.01"
+            placeholder="Enter ST depression (oldpeak)"
+            required
+          />
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="slope">Slope:</label>
+          <select id="slope" name="slope" required>
+            <option value="0">0. Upsloping</option>
+            <option value="1">1. Flat</option>
+            <option value="2">2. Downsloping</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="ca">Number of Major Vessels (0-3):</label>
+          <input
+            type="number"
+            id="ca"
+            name="ca"
+            min="0"
+            max="3"
+            placeholder="Enter number of major vessels"
+            required
+          />
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col">
+          <label for="thal">Thalassemia:</label>
+          <select id="thal" name="thal" required>
+            <option value="0">0. Normal</option>
+            <option value="1">1. Fixed Defect</option>
+            <option value="2">2. Reversible Defect</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <button type="submit">Predict</button>
+        </div>
+      </div>
+      <br />
+    </form>
+
+    <p class="note">
+      This demo is for educational purposes and not medical advice.
+    </p>
+  </body>
+</html>

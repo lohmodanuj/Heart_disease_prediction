@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/result.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🩺 Heart Disease Prediction</h1>
+
+      <div class="card">
+        <h2>Prediction Summary</h2>
+
+        {% set perc = (probability * 100) | round(1) %}
+        <p class="probability">
+          <strong>Predicted Probability:</strong> {{ perc }}%
+        </p>
+
+        <p class="bucket">
+          <strong>Risk Bucket:</strong>
+          {% if bucket == "Low" %}
+          <span class="risk-badge low">Low</span>
+          {% elif bucket == "Medium" %}
+          <span class="risk-badge medium">Medium</span>
+          {% else %}
+          <span class="risk-badge high">High</span>
+          {% endif %}
+        </p>
+      </div>
+
+      {% if fi %}
+      <div class="card">
+        <h2>Top Feature Importances</h2>
+        <ul class="features">
+          {% for f,w in fi %}
+          <li>
+            <span>{{ f }}</span>
+            <span class="weight">{{ '%.4f'|format(w) }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <h2>Your Input Values</h2>
+        <table>
+          {% for k,v in values.items() %}
+          <tr>
+            <th>{{k}}</th>
+            <td>{{v}}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+
+      <div class="actions">
+        <form action="/" method="get">
+          <button type="submit">🔄 Run Another Prediction</button>
+        </form>
+      </div>
+
+      <p class="note">
+        ⚠️ This tool is for educational purposes only and not a substitute for
+        professional medical advice.
+      </p>
+    </div>
+  </body>
+</html>
